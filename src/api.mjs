@@ -479,4 +479,18 @@ export function createHandler({ getStoreImpl = getStore, env = process.env } = {
   };
 }
 
-export const handler = createHandler();
+const handle = createHandler();
+
+// Formato attuale delle Netlify Functions: fornisce automaticamente l'accesso a Netlify Blobs.
+export default async (request, context) => {
+  const headers = Object.fromEntries(request.headers);
+  if (context?.ip) headers['x-nf-client-connection-ip'] = context.ip;
+  const hasBody = request.method !== 'GET' && request.method !== 'HEAD';
+  const result = await handle({
+    httpMethod: request.method,
+    path: new URL(request.url).pathname,
+    headers,
+    body: hasBody ? await request.text() : undefined
+  });
+  return new Response(result.body, { status: result.statusCode, headers: result.headers });
+};
