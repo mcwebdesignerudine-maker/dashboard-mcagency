@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>MC Agency — Dashboard Cliente</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <main id="loginView" class="login-shell">
+    <section class="login-card glass" aria-labelledby="loginTitle">
+      <div class="brand-mark" aria-hidden="true">MC</div>
+      <p class="eyebrow">MC Agency</p>
+      <h1 id="loginTitle">Dashboard Cliente</h1>
+      <p class="muted">Lavori, contenuti, analytics, appuntamenti e pagamenti in un unico posto.</p>
+
+      <div class="segmented" role="tablist" aria-label="Tipo di accesso">
+        <button id="agencyTab" class="segment active" type="button" role="tab" aria-selected="true">Area Agenzia</button>
+        <button id="clientTab" class="segment" type="button" role="tab" aria-selected="false">Area Cliente</button>
+      </div>
+
+      <form id="agencyLoginForm" class="login-form">
+        <label for="agencyPassword">Password agenzia</label>
+        <input id="agencyPassword" type="password" autocomplete="current-password" required>
+        <button class="primary" type="submit">Entra in Area Agenzia</button>
+      </form>
+
+      <form id="clientLoginForm" class="login-form hidden">
+        <label for="clientCode">Codice personale azienda</label>
+        <input id="clientCode" type="text" autocomplete="one-time-code" placeholder="XXXX-XXXX-XXXX" required>
+        <button class="primary" type="submit">Entra in Area Cliente</button>
+        <p class="hint">Il codice viene fornito da MC Agency. Ogni azienda vede solo i propri dati.</p>
+      </form>
+      <p id="loginError" class="error" role="alert"></p>
+    </section>
+  </main>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar glass-dark">
+      <div class="sidebar-brand">
+        <div class="brand-mark small" aria-hidden="true">MC</div>
+        <div>
+          <strong>MC Agency</strong>
+          <span id="areaLabel">Area Agenzia</span>
+        </div>
+      </div>
+
+      <label id="clientPickerWrap" class="client-picker">
+        <span>Cliente selezionato</span>
+        <select id="clientPicker"></select>
+      </label>
+
+      <nav id="mainNav" class="nav" aria-label="Sezioni dashboard"></nav>
+
+      <button id="logoutButton" class="ghost light" type="button">Esci</button>
+    </aside>
+
+    <div class="content-wrap">
+      <header class="topbar glass">
+        <button id="menuButton" class="icon-button" type="button" aria-label="Apri menu">☰</button>
+        <div>
+          <p id="pageEyebrow" class="eyebrow">Panoramica</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <button id="refreshButton" class="ghost" type="button">Aggiorna</button>
+      </header>
+      <main id="pageContent" class="page-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <section class="modal glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">Modifica</h3>
+        <button id="modalClose" class="icon-button" type="button" aria-label="Chiudi">×</button>
+      </div>
+      <form id="modalForm"></form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
